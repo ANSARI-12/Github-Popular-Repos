@@ -1,0 +1,25 @@
+// Write your code here
+import './index.css'
+
+const LanguageFilterItem = props => {
+    const {isActive, languageFilterDetails, setActiveLanguageFilterId} = props
+    const {id, language} = languageFilterDetails
+    const btnCLassName = isActive
+        ? 'language-btn active-language-btn'
+        : 'language-btn'
+    const onClickLanguageFilter = () => {
+        setActiveLanguageFilterId(id)
+    }
+
+    return (
+        <li>
+            <button className={btnCLassName}
+            onClick={onClickLanguageFilter}
+            type="button"
+            >
+            {language}
+            </button>
+        </li>
+    )
+}
+export default LanguageFilterItem
